@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gas Monitoring System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #222;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: #f9fafb;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .reading {
+            font-size: 22px;
+            margin: 10px 0;
+            color: #333;
+        }
+
+        .status {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .normal {
+            color: green;
+        }
+
+        .emergency {
+            color: orange;
+        }
+
+        .high-risk {
+            color: red;
+        }
+
+        .nodata {
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Gas Monitoring System</h1>
+
+        <label for="unitSelect">Select Unit</label>
+        <select id="unitSelect">
+            <option value="field1">Unit 101</option>
+            <option value="field2">Unit 102</option>
+            <option value="field3">Unit 103</option>
+            <option value="field4">Unit 104</option>
+            <option value="field5">Unit 105</option>
+        </select>
+
+        <div class="card">
+            <p id="unitName" class="reading">Unit: -</p>
+            <p id="gasValue" class="reading">Gas Value: -</p>
+            <p id="status" class="status">Status: -</p>
+        </div>
+    </div>
+
+    <script>
+        const channelID = "3324751";
+        const apiKey = "KAG5KA4LFC1NXN0R";
+
+        async function loadGasData() {
+            const unitSelect = document.getElementById("unitSelect");
+            const selectedField = unitSelect.value;
+            const selectedUnit = unitSelect.options[unitSelect.selectedIndex].text;
+
+            const unitName = document.getElementById("unitName");
+            const gasValue = document.getElementById("gasValue");
+            const status = document.getElementById("status");
+
+            unitName.innerText = `Unit: ${selectedUnit}`;
+            gasValue.innerText = "Gas Value: Loading...";
+            status.innerText = "Status: Loading...";
+            status.className = "status";
+
+            const url = `https://api.thingspeak.com/channels/${channelID}/feeds/last.json?api_key=${apiKey}`;
+
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                const gas = data[selectedField];
+
+                gasValue.innerText = `Gas Value: ${gas ?? "-"}`;
+
+                if (gas === null || gas === undefined || gas === "") {
+                    status.innerText = "Status: No data available";
+                    status.className = "status nodata";
+                } else if (Number(gas) < 30) {
+                    status.innerText = "Status: Normal";
+                    status.className = "status normal";
+                } else if (Number(gas) < 70) {
+                    status.innerText = "Status: Emergency";
+                    status.className = "status emergency";
+                } else {
+                    status.innerText = "Status: High Risk";
+                    status.className = "status high-risk";
+                }
+
+            } catch (error) {
+                gasValue.innerText = "Gas Value: Error loading data";
+                status.innerText = "Status: Error";
+                status.className = "status high-risk";
+                console.error(error);
+            }
+        }
+
+        document.getElementById("unitSelect").addEventListener("change", loadGasData);
+
+        loadGasData();
+    </script>
+
+</body>
+</html>

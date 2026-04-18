@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GasSafe - Settings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f7fafc; display: flex; min-height: 100vh; }
+        .sidebar { width: 280px; background: linear-gradient(180deg, #667eea 0%, #764ba2 100%); color: white; display: flex; flex-direction: column; position: fixed; height: 100vh; left: 0; top: 0; }
+        .sidebar-header { padding: 30px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .sidebar-header h2 { font-size: 24px; display: flex; align-items: center; gap: 10px; }
+        .user-profile { padding: 20px; display: flex; align-items: center; gap: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .user-avatar { width: 50px; height: 50px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #667eea; font-weight: bold; font-size: 20px; }
+        .sidebar-nav { flex: 1; padding: 20px 0; }
+        .nav-item { display: flex; align-items: center; padding: 15px 25px; color: white; text-decoration: none; transition: all 0.3s; gap: 15px; }
+        .nav-item:hover { background: rgba(255,255,255,0.1); }
+        .nav-item.active { background: rgba(255,255,255,0.2); border-left: 4px solid white; }
+        .nav-item.logout { margin-top: auto; color: #fecaca; }
+        .main-content { flex: 1; margin-left: 280px; padding: 30px; }
+        .page-title { font-size: 28px; color: #2d3748; margin-bottom: 30px; }
+        .settings-section { background: white; border-radius: 15px; padding: 30px; margin-bottom: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+        .settings-section h2 { margin-bottom: 20px; color: #2d3748; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: #4a5568; font-weight: 600; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 16px; }
+        .btn { padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; background: #667eea; color: white; margin-right: 10px; }
+        .btn-danger { background: #f56565; }
+        .toggle-switch { display: flex; align-items: center; gap: 10px; }
+        .toggle-switch input { width: auto; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header"><h2><i class="fas fa-fire"></i><span>GasSafe</span></h2><p>Tenant Portal</p></div>
+        <div class="user-profile">
+            <div class="user-avatar" id="userInitials">JD</div>
+            <div class="user-info"><h4 id="sidebarUserName">Loading...</h4><p id="sidebarUserUnit">Unit --</p></div>
+        </div>
+        <div class="sidebar-nav">
+            <a href="tenantdashboard.html" class="nav-item"><i class="fas fa-home"></i><span>Dashboard</span></a>
+            <a href="analytics.html" class="nav-item"><i class="fas fa-chart-line"></i><span>Analytics</span></a>
+            <a href="reports.html" class="nav-item"><i class="fas fa-clipboard-list"></i><span>Reports</span></a>
+            <a href="settings.html" class="nav-item active"><i class="fas fa-cog"></i><span>Settings</span></a>
+            <a href="#" class="nav-item logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+        </div>
+        <div class="sidebar-footer"><i class="fas fa-shield-alt"></i> v1.0.0</div>
+    </div>
+
+    <div class="main-content">
+        <h1 class="page-title">⚙️ Settings</h1>
+        
+        <div class="settings-section">
+            <h2>Profile Information</h2>
+            <form id="profileForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="profileName" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="profileEmail" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Unit Number</label>
+                    <input type="text" id="profileUnit" readonly>
+                </div>
+            </form>
+        </div>
+        
+        <div class="settings-section">
+            <h2>Notification Preferences</h2>
+            <form id="notificationForm">
+                <div class="form-group">
+                    <label>Alert Threshold (PSI)</label>
+                    <input type="number" id="alertThreshold" min="0" max="100" value="70">
+                </div>
+                <div class="form-group">
+                    <label>Notification Method</label>
+                    <select id="notificationMethod">
+                        <option value="email">Email</option>
+                        <option value="sms">SMS</option>
+                        <option value="both">Both</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="autoRefresh" checked> Auto-refresh dashboard (30 seconds)
+                    </label>
+                </div>
+                <button type="submit" class="btn">Save Preferences</button>
+            </form>
+        </div>
+        
+        <div class="settings-section">
+            <h2>Account Actions</h2>
+            <button class="btn" onclick="changePassword()">Change Password</button>
+            <button class="btn btn-danger" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <script src="../script.js"></script>
+    <script>
+        function getLoggedInUser() {
+            return JSON.parse(localStorage.getItem("loggedInUser"));
+        }
+        
+        function updateSidebar() {
+            const user = getLoggedInUser();
+            if (!user) { window.location.href = '../login.html'; return null; }
+            document.getElementById('sidebarUserName').textContent = `${user.name} ${user.surname}`;
+            document.getElementById('sidebarUserUnit').textContent = `Unit ${user.unit}`;
+            document.getElementById('userInitials').textContent = (user.name[0] + user.surname[0]).toUpperCase();
+            
+            document.getElementById('profileName').value = `${user.name} ${user.surname}`;
+            document.getElementById('profileEmail').value = user.email;
+            document.getElementById('profileUnit').value = user.unit;
+            
+            return user;
+        }
+        
+        function loadSettings() {
+            document.getElementById('alertThreshold').value = localStorage.getItem('alertThreshold') || 70;
+            document.getElementById('notificationMethod').value = localStorage.getItem('notificationMethod') || 'email';
+            document.getElementById('autoRefresh').checked = localStorage.getItem('autoRefresh') !== 'false';
+        }
+        
+        document.getElementById('notificationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            localStorage.setItem('alertThreshold', document.getElementById('alertThreshold').value);
+            localStorage.setItem('notificationMethod', document.getElementById('notificationMethod').value);
+            localStorage.setItem('autoRefresh', document.getElementById('autoRefresh').checked);
+            alert('✅ Settings saved successfully!');
+        });
+        
+        function changePassword() {
+            alert('Password change feature coming soon!');
+        }
+        
+        function logout() {
+            localStorage.removeItem('loggedInUser');
+            window.location.href = '../login.html';
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            updateSidebar();
+            loadSettings();
+        });
+    </script>
+</body>
+</html>

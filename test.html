@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>TEST DASHBOARD</title>
+</head>
+<body>
+
+<h1>Status: <span id="statusValue">--</span></h1>
+<h2>Pressure: <span id="pressureValue">--</span>%</h2>
+
+<script>
+  // Fake data
+  let pressure = 65;
+
+  document.getElementById("pressureValue").innerText = pressure;
+
+  let status = "Normal";
+
+  if (pressure > 70) {
+    status = "High Risk";
+  } else if (pressure > 40) {
+    status = "Warning";
+  }
+
+  document.getElementById("statusValue").innerText = status;
+</script>
+
+</body>
+</html>

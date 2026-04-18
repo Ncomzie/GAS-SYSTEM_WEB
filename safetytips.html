@@ -1,0 +1,864 @@
+<!--FIX 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>GasGuard - Safety Guidelines | Comprehensive Gas Safety Resource</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: #0f172a;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-bottom: 1px solid #334155;
+            backdrop-filter: blur(0px);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            color: #3b82f6;
+            font-size: 28px;
+        }
+
+        .logo a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .logo a:hover {
+            opacity: 0.85;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 8px 18px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            border-radius: 40px;
+        }
+
+        nav a:hover {
+            background: #1e293b;
+            color: white;
+        }
+
+        nav a.active {
+            background: #1e293b;
+            color: #3b82f6;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(115deg, #0b1120 0%, #1e293b 100%);
+            color: white;
+            padding: 55px 8% 50px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            letter-spacing: -0.3px;
+        }
+
+        .page-header p {
+            font-size: 1.15rem;
+            color: #cbd5e6;
+            max-width: 720px;
+            line-height: 1.5;
+        }
+
+        /* Emergency Banner */
+        .emergency-banner {
+            background: #dc2626;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #b91c1c;
+        }
+
+        .emergency-banner i {
+            font-size: 38px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .emergency-banner h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .emergency-banner p {
+            margin-left: auto;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .emergency-number {
+            background: white;
+            color: #dc2626;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Main Layout */
+        .safety-container {
+            padding: 48px 8%;
+            display: grid;
+            grid-template-columns: 330px 1fr;
+            gap: 48px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .search-box, .filter-box, .quick-links {
+            background: white;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            padding: 24px;
+            margin-bottom: 28px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+            transition: box-shadow 0.2s;
+        }
+
+        .search-box:hover, .filter-box:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .search-box h3, .filter-box h3 {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .search-input {
+            position: relative;
+        }
+
+        .search-input i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        .search-input input {
+            width: 100%;
+            padding: 14px 16px 14px 44px;
+            border: 1px solid #e2e8f0;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            background: #fefefe;
+        }
+
+        .search-input input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+        }
+
+        .filter-group {
+            margin-bottom: 24px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 12px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: #334155;
+            transition: all 0.2s;
+            border-radius: 8px;
+        }
+
+        .filter-option:hover {
+            color: #2563eb;
+            transform: translateX(3px);
+        }
+
+        .filter-option.active {
+            color: #2563eb;
+            font-weight: 600;
+            background: #eff6ff;
+            margin: 0 -8px;
+            padding: 8px 12px;
+        }
+
+        .filter-option input {
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+            accent-color: #3b82f6;
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 10px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 40px;
+            color: #1e293b;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .reset-btn:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .quick-links h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: #0f172a;
+        }
+
+        .quick-link {
+            display: block;
+            padding: 10px 0;
+            color: #3b82f6;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-bottom: 1px solid #eef2ff;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .quick-link:hover {
+            color: #1e40af;
+            padding-left: 5px;
+        }
+
+        /* Tips Section */
+        .tips-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .tips-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0f172a, #2d3a5e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .result-count {
+            background: #eef2ff;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1e40af;
+        }
+
+        .tips-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 24px;
+            padding: 28px;
+            border: 1px solid #e9edf2;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .tip-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
+            border-color: #cbd5e1;
+        }
+
+        .tip-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .tip-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            flex-shrink: 0;
+        }
+
+        .tip-icon.emergency { background: #fef2f2; color: #dc2626; }
+        .tip-icon.leak { background: #fff7ed; color: #f97316; }
+        .tip-icon.maintenance { background: #eff6ff; color: #2563eb; }
+        .tip-icon.general { background: #f0fdf4; color: #16a34a; }
+        .tip-icon.prevention { background: #fef3c7; color: #d97706; }
+
+        .tip-title h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0a0f1c;
+            margin-bottom: 8px;
+        }
+
+        .tip-category {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+
+        .category-emergency { background: #fee2e2; color: #b91c1c; }
+        .category-leak { background: #ffedd5; color: #c2410c; }
+        .category-maintenance { background: #dbeafe; color: #1d4ed8; }
+        .category-general { background: #dcfce7; color: #15803d; }
+        .category-prevention { background: #fef9c3; color: #a16207; }
+
+        .tip-content {
+            color: #334155;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            padding-left: 74px;
+        }
+
+        .tip-actions {
+            display: flex;
+            gap: 14px;
+            padding-left: 74px;
+            flex-wrap: wrap;
+        }
+
+        .tip-btn {
+            padding: 8px 18px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 40px;
+            color: #334155;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tip-btn:hover {
+            background: #f1f5f9;
+            border-color: #3b82f6;
+            color: #2563eb;
+            transform: scale(0.96);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 70px 24px;
+            background: white;
+            border-radius: 32px;
+            border: 1px solid #eef2ff;
+        }
+
+        .no-results i {
+            font-size: 54px;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 32px;
+            padding: 32px;
+            max-width: 680px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #eef2ff;
+            padding-bottom: 15px;
+        }
+
+        .modal-header h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            font-size: 32px;
+            cursor: pointer;
+            color: #64748b;
+            background: none;
+            border: none;
+            line-height: 1;
+            transition: 0.2s;
+        }
+
+        .close-btn:hover {
+            color: #dc2626;
+        }
+
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 32px;
+            font-size: 0.8rem;
+            border-top: 1px solid #1e293b;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .safety-container {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+            .sidebar {
+                position: static;
+            }
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            .tip-content, .tip-actions {
+                padding-left: 0;
+            }
+            .tip-header {
+                flex-direction: column;
+            }
+            .emergency-banner p {
+                margin-left: 0;
+            }
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-shield-alt"></i>
+            <a href="#">GasGuard</a>
+        </div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#" class="active">Safety Tips</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <a href="#">Sign In</a>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1>Gas Safety Guidelines</h1>
+        <p>Essential information to help you prevent, identify, and respond to gas-related situations safely and effectively.</p>
+    </div>
+
+    <div class="emergency-banner">
+        <i class="fas fa-exclamation-triangle"></i>
+        <div>
+            <h3>Gas Emergency - Immediate Action Required</h3>
+            <p>If you smell gas or suspect a leak, evacuate immediately and call emergency services</p>
+        </div>
+        <span class="emergency-number">
+            <i class="fas fa-phone-alt"></i> 1-800-GAS-SAFE
+        </span>
+    </div>
+
+    <div class="safety-container">
+        <div class="sidebar">
+            <div class="search-box">
+                <h3>Search Safety Tips</h3>
+                <div class="search-input">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="e.g., carbon monoxide, evacuation..." autocomplete="off">
+                </div>
+            </div>
+
+            <div class="filter-box">
+                <h3>Filter by Category</h3>
+                <div class="filter-group">
+                    <label>Safety Categories</label>
+                    <div class="filter-option active" data-cat="all">
+                        <input type="radio" name="category" value="all" checked> All Safety Tips
+                    </div>
+                    <div class="filter-option" data-cat="emergency">
+                        <input type="radio" name="category" value="emergency"> Emergency Response
+                    </div>
+                    <div class="filter-option" data-cat="leak">
+                        <input type="radio" name="category" value="leak"> Gas Leak Detection
+                    </div>
+                    <div class="filter-option" data-cat="maintenance">
+                        <input type="radio" name="category" value="maintenance"> Equipment Maintenance
+                    </div>
+                    <div class="filter-option" data-cat="prevention">
+                        <input type="radio" name="category" value="prevention"> Accident Prevention
+                    </div>
+                    <div class="filter-option" data-cat="general">
+                        <input type="radio" name="category" value="general"> General Safety
+                    </div>
+                </div>
+                <button class="reset-btn" id="resetBtn"><i class="fas fa-undo-alt"></i> Reset Filters</button>
+            </div>
+
+            <div class="quick-links">
+                <h4>Quick Access</h4>
+                <span class="quick-link" data-filter="emergency">🚨 Emergency Procedures</span>
+                <span class="quick-link" data-filter="leak">🔍 Detecting Gas Leaks</span>
+                <span class="quick-link" data-filter="maintenance">🛠️ Appliance Maintenance</span>
+                <span class="quick-link" data-search="carbon monoxide">💨 Carbon Monoxide Safety</span>
+                <span class="quick-link" data-search="evacuation">🏃 Evacuation Guidelines</span>
+            </div>
+        </div>
+
+        <div class="tips-section">
+            <div class="tips-header">
+                <h2 id="sectionTitle">All Safety Tips</h2>
+                <span class="result-count" id="resultCount"></span>
+            </div>
+            <div class="tips-grid" id="tipsGrid"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="tipModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Safety Guide</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modalContent" style="color: #1e293b; line-height: 1.6;"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 GasGuard System. Professional Gas Monitoring Solutions. Safety First.</p>
+    </footer>
+
+    <script>
+        // ----- DATABASE (expanded content) -----
+        const safetyTips = [
+            { id: 1, category: 'emergency', title: 'Immediate Evacuation Protocol', summary: 'Critical steps to take when you suspect a gas leak or emergency.', icon: 'fa-exclamation-triangle',
+              content: `<p><strong>If you smell gas or suspect a leak:</strong></p><ul><li>Do NOT operate electrical switches, appliances, or phones</li><li>Do NOT light matches or use lighters</li><li>Open doors and windows if safe to do so</li><li>Evacuate the building immediately</li><li>Call emergency services from a safe distance</li><li>Do NOT re-enter until cleared by authorities</li><li>Alert neighbors in adjacent units</li></ul><p><strong>After evacuation:</strong> Stay upwind and wait for first responders.</p>` },
+            { id: 2, category: 'leak', title: 'Recognizing a Gas Leak', summary: 'Learn the signs that indicate a potential gas leak.', icon: 'fa-wind',
+              content: `<p><strong>Common indicators of a gas leak include:</strong></p><ul><li>Distinctive rotten egg or sulfur smell (mercaptan added to natural gas)</li><li>Hissing or whistling sound near gas lines or appliances</li><li>Dead or dying vegetation near underground gas pipes</li><li>Bubbles in standing water or wet areas near gas lines</li><li>Physical symptoms: dizziness, nausea, headache, fatigue</li><li>Unusually high gas bills without explanation</li><li>Visible damage to gas lines or connections</li></ul><p>Trust your nose — if something smells wrong, act fast.</p>` },
+            { id: 3, category: 'maintenance', title: 'Regular Appliance Inspection', summary: 'Maintenance schedule for gas appliances and equipment.', icon: 'fa-tools',
+              content: `<p><strong>Essential maintenance practices:</strong></p><ul><li>Schedule professional inspections annually</li><li>Check gas connections for wear, corrosion, or damage</li><li>Clean burners and vents regularly to prevent blockage</li><li>Replace flexible connectors every 5-7 years</li><li>Ensure proper ventilation for all gas appliances</li><li>Never use outdoor appliances (grills, heaters) indoors</li><li>Keep appliance areas clean and free of debris</li><li>Check flame color - should be blue, not yellow or orange</li></ul><p>Pro tip: Set calendar reminders for seasonal checks.</p>` },
+            { id: 4, category: 'prevention', title: 'Carbon Monoxide Awareness', summary: 'Understanding and preventing CO poisoning.', icon: 'fa-smog',
+              content: `<p><strong>Carbon monoxide is colorless, odorless, and deadly:</strong></p><ul><li>Install CO detectors on every floor and near sleeping areas</li><li>Test detectors monthly and replace batteries every 6 months</li><li>Replace CO detectors every 5-7 years</li><li>Never use gas ovens or stoves for heating</li><li>Ensure proper ventilation during appliance use</li><li>Know symptoms: headache, confusion, weakness, nausea</li><li>If alarm sounds, evacuate immediately and call 911</li><li>Have heating systems inspected annually</li></ul><p>CO poisoning can be fatal — prepare now.</p>` },
+            { id: 5, category: 'emergency', title: 'Fire Response Protocol', summary: 'Actions to take if a gas fire occurs.', icon: 'fa-fire-extinguisher',
+              content: `<p><strong>In case of gas fire:</strong></p><ul><li>Evacuate immediately - do NOT attempt to extinguish</li><li>Close the main gas supply valve if safely accessible</li><li>Call 911 from outside the building</li><li>Alert neighbors in adjacent units or buildings</li><li>Do NOT re-enter for any reason</li><li>Provide information to first responders upon arrival</li><li>Stay at a safe distance until cleared by authorities</li></ul><p>Your life is more important than property.</p>` },
+            { id: 6, category: 'general', title: 'Gas Appliance Safety Basics', summary: 'Essential guidelines for everyday gas appliance use.', icon: 'fa-utensils',
+              content: `<p><strong>Daily safety practices:</strong></p><ul><li>Always follow manufacturer instructions for all appliances</li><li>Keep flammable materials (paper, cloth, chemicals) away from appliances</li><li>Never leave cooking unattended on gas stoves</li><li>Ensure flame is blue - yellow or orange indicates incomplete combustion</li><li>Keep children away from gas appliances and controls</li><li>Know the location of your main gas shut-off valve</li><li>Teach all household members how to turn off gas supply</li><li>Use appliances only for their intended purpose</li></ul>` },
+            { id: 7, category: 'leak', title: 'Soap and Water Leak Test', summary: 'Simple method to check for gas leaks at connections.', icon: 'fa-soap',
+              content: `<p><strong>Perform this test monthly on accessible connections:</strong></p><ul><li>Mix equal parts dish soap and water in a spray bottle</li><li>Apply solution generously to gas connections and fittings</li><li>Watch for bubbles forming - indicates escaping gas</li><li>If bubbles appear, close gas valve immediately</li><li>Contact qualified technician for professional repairs</li><li>Never use flame or matches to check for leaks</li><li>Test connections after any appliance movement</li><li>Pay special attention to flexible connectors</li></ul><p>This simple trick saves lives.</p>` },
+            { id: 8, category: 'prevention', title: 'Safe Storage Practices', summary: 'Guidelines for storing flammable materials safely.', icon: 'fa-box',
+              content: `<p><strong>Proper storage prevents accidents:</strong></p><ul><li>Store gasoline, paints, and chemicals away from gas appliances</li><li>Keep storage areas well-ventilated</li><li>Use only approved containers for flammable liquids</li><li>Never store propane tanks indoors or in enclosed spaces</li><li>Maintain clear access to gas meters and shut-off valves</li><li>Keep combustible materials at least 3 feet from appliances</li><li>Dispose of oily rags and materials properly</li><li>Never store items on top of gas appliances</li></ul>` },
+            { id: 9, category: 'maintenance', title: 'Seasonal Maintenance Checklist', summary: 'Key maintenance tasks for different seasons.', icon: 'fa-calendar-alt',
+              content: `<p><strong>Winter Maintenance:</strong> Clear snow/ice from vents, meters; check heating system; test CO detectors.</p><p><strong>Summer Maintenance:</strong> Inspect outdoor gas lines, vegetation overgrowth, clean dryer vents, test grill connections.</p><p><strong>Year-round:</strong> Keep an eye on flame color and unusual odors.</p>` },
+            { id: 10, category: 'emergency', title: 'Emergency Contact Information', summary: 'Important numbers to have readily available.', icon: 'fa-phone-alt',
+              content: `<p><strong>Post these numbers prominently:</strong></p><ul><li><strong>Gas Emergency Hotline:</strong> 1-800-GAS-SAFE (427-7233)</li><li><strong>Fire Department / Emergency:</strong> 911</li><li><strong>Poison Control:</strong> 1-800-222-1222</li><li><strong>Gas Company Emergency Line:</strong> [Your local provider]</li><li><strong>Building Management:</strong> [Property contact]</li><li><strong>Maintenance Emergency:</strong> 24/7 hotline</li></ul><p>Save these in your phone now.</p>` },
+            { id: 11, category: 'general', title: 'Understanding Gas Pressure Levels', summary: 'Normal, warning, and dangerous pressure ranges.', icon: 'fa-gauge-high',
+              content: `<p><strong>Gas pressure guidelines:</strong> Normal: 50-70 PSI → safe. Warning: 30-50 or 70-80 PSI → monitor. Emergency: below 30 or above 80 PSI → immediate action. Report persistent abnormal readings to management. Do not adjust regulators yourself.</p>` },
+            { id: 12, category: 'prevention', title: 'Preventing Gas-Related Incidents', summary: 'Proactive measures to maintain safety.', icon: 'fa-shield',
+              content: `<p><strong>Prevention is the best protection:</strong> Educate household members, post emergency numbers, create evacuation plan, never ignore gas odors, report concerns promptly, keep vents unobstructed, schedule professional inspections, replace aging appliances.</p>` }
+        ];
+
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        // Helper: category display name
+        function getCategoryName(cat) {
+            const map = { emergency:'Emergency', leak:'Leak Detection', maintenance:'Maintenance', prevention:'Prevention', general:'General' };
+            return map[cat] || cat;
+        }
+
+        // Render logic
+        function renderTips() {
+            let filtered = [...safetyTips];
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(tip => tip.category === currentFilter);
+            }
+            if (currentSearch.trim() !== '') {
+                const searchLower = currentSearch.toLowerCase();
+                filtered = filtered.filter(tip => 
+                    tip.title.toLowerCase().includes(searchLower) ||
+                    tip.summary.toLowerCase().includes(searchLower) ||
+                    tip.content.toLowerCase().includes(searchLower)
+                );
+            }
+
+            const grid = document.getElementById('tipsGrid');
+            const resultSpan = document.getElementById('resultCount');
+            const sectionTitle = document.getElementById('sectionTitle');
+
+            const categoryTitleMap = {
+                'emergency':'Emergency Response', 'leak':'Gas Leak Detection', 'maintenance':'Equipment Maintenance',
+                'prevention':'Accident Prevention', 'general':'General Safety', 'all':'All Safety Tips'
+            };
+            sectionTitle.textContent = categoryTitleMap[currentFilter] || 'Safety Tips';
+            resultSpan.textContent = `${filtered.length} tip${filtered.length !== 1 ? 's' : ''} found`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="no-results"><i class="fas fa-search"></i><h3>No safety tips found</h3><p>Try adjusting your search or filter criteria</p></div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(tip => `
+                <div class="tip-card">
+                    <div class="tip-header">
+                        <div class="tip-icon ${tip.category}"><i class="fas ${tip.icon}"></i></div>
+                        <div class="tip-title">
+                            <h3>${escapeHtml(tip.title)}</h3>
+                            <span class="tip-category category-${tip.category}">${getCategoryName(tip.category)}</span>
+                        </div>
+                    </div>
+                    <div class="tip-content">
+                        <p><strong>${escapeHtml(tip.summary)}</strong></p>
+                        ${tip.content.replace(/<[^>]*>?/gm, '').substring(0, 140)}...
+                    </div>
+                    <div class="tip-actions">
+                        <button class="tip-btn" onclick="readMore(${tip.id})"><i class="fas fa-book-open"></i> Read Full Guide</button>
+                        <button class="tip-btn" onclick="printTip(${tip.id})"><i class="fas fa-print"></i> Print</button>
+                        <button class="tip-btn" onclick="shareTip(${tip.id})"><i class="fas fa-share"></i> Share</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+        // Filter & Search Handlers
+        function filterByCategory(category) {
+            currentFilter = category;
+            currentSearch = document.getElementById('searchInput').value.trim();
+            // sync radio UI
+            document.querySelectorAll('.filter-option').forEach(opt => {
+                const radio = opt.querySelector('input');
+                if (radio && radio.value === category) {
+                    radio.checked = true;
+                    opt.classList.add('active');
+                } else if (radio) {
+                    opt.classList.remove('active');
+                }
+            });
+            renderTips();
+        }
+
+        function handleSearch() {
+            currentSearch = document.getElementById('searchInput').value;
+            renderTips();
+        }
+
+        function resetFilters() {
+            currentFilter = 'all';
+            currentSearch = '';
+            document.getElementById('searchInput').value = '';
+            document.querySelectorAll('.filter-option').forEach(opt => {
+                const radio = opt.querySelector('input');
+                if (radio && radio.value === 'all') {
+                    radio.checked = true;
+                    opt.classList.add('active');
+                } else if (radio) {
+                    opt.classList.remove('active');
+                }
+            });
+            renderTips();
+        }
+
+        function searchTips(term) {
+            document.getElementById('searchInput').value = term;
+            currentSearch = term;
+            currentFilter = 'all';
+            document.querySelectorAll('.filter-option').forEach(opt => {
+                const radio = opt.querySelector('input');
+                if (radio && radio.value === 'all') radio.checked = true;
+                opt.classList.remove('active');
+            });
+            document.querySelector('.filter-option[data-cat="all"]')?.classList.add('active');
+            renderTips();
+        }
+
+        // Modal, Print, Share
+        function readMore(id) {
+            const tip = safetyTips.find(t => t.id === id);
+            if (!tip) return;
+            document.getElementById('modalTitle').innerHTML = tip.title;
+            document.getElementById('modalContent').innerHTML = `
+                <div style="margin-bottom: 12px;"><span class="tip-category category-${tip.category}">${getCategoryName(tip.category)}</span></div>
+                <p style="font-weight: 500; margin-bottom: 12px;">${escapeHtml(tip.summary)}</p>
+                ${tip.content}
+                <hr style="margin: 20px 0; border-color:#eef2ff;">
+                <small>GasGuard — always stay vigilant.</small>
+            `;
+            document.getElementById('tipModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('tipModal').style.display = 'none';
+        }
+
+        function printTip(id) {
+            const tip = safetyTips.find(t => t.id === id);
+            if (!tip) return;
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html><head><title>${tip.title} - GasGuard Safety Guide</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+                <style>body{font-family:sans-serif; padding:2rem; max-width:800px; margin:auto;} .badge{background:#eee; padding:4px 12px; border-radius:20px;}</style></head>
+                <body><h1>${tip.title}</h1><p><strong>${tip.summary}</strong></p>${tip.content}<hr><p>GasGuard Safety Guidelines - Printed for your reference.</p></body></html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        function shareTip(id) {
+            const tip = safetyTips.find(t => t.id === id);
+            if (navigator.share) {
+                navigator.share({ title: tip.title, text: tip.summary, url: window.location.href });
+            } else {
+                alert(`Share this tip: "${tip.title}" - ${tip.summary}`);
+            }
+        }
+
+        // Event listeners & initialization
+        document.getElementById('searchInput').addEventListener('input', handleSearch);
+        document.getElementById('resetBtn').addEventListener('click', resetFilters);
+
+        document.querySelectorAll('.filter-option').forEach(opt => {
+            const radio = opt.querySelector('input');
+            if (radio) {
+                radio.addEventListener('change', (e) => {
+                    if (e.target.checked) filterByCategory(e.target.value);
+                });
+                opt.addEventListener('click', (e) => {
+                    if (e.target.tagName !== 'INPUT') {
+                        radio.checked = true;
+                        filterByCategory(radio.value);
+                    }
+                });
+            }
+        });
+
+        document.querySelectorAll('.quick-link').forEach(link => {
+            link.addEventListener('click', () => {
+                const filterVal = link.getAttribute('data-filter');
+                const searchVal = link.getAttribute('data-search');
+                if (filterVal) filterByCategory(filterVal);
+                else if (searchVal) searchTips(searchVal);
+            });
+        });
+
+        window.onclick = function(event) { if (event.target === document.getElementById('tipModal')) closeModal(); };
+        renderTips();
+    </script>
+</body>
+</html> 
